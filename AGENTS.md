@@ -33,7 +33,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup-tools.ps1 -Acc
 | `weather`, `city` | Forecast? Which city? Add the country code: `"Paris, FR"` |
 | `word`, `wordLanguage` | Word of the day? `en` or `it` |
 | `dimLevel` | Dimmer screen while the sleep timer runs: 0 off, 1 low, 2 medium, 3 high |
-| `apps.*` | SmartTube, Stremio, AirPlay receiver, Moonlight: yes or no for each |
+| `apps.smarttube` | Replace the YouTube app with SmartTube beta? `true` installs SmartTube and **uninstalls YouTube**: say so |
+| `apps.stremio`, `apps.airplay`, `apps.moonlight` | Stremio, AirPlay receiver, Moonlight: yes or no for each |
 | `debloat` | Turn off Amazon's telemetry, ads and unused services? |
 | `keep.*` | Prime Video, Alexa, casting, profiles, Live TV: which ones do they use? |
 | `blockUpdates` | Hold back system updates? Say both sides: updates undo the debloat, no updates means no security patches |

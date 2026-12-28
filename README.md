@@ -4,7 +4,7 @@ Turns an ad-filled, slow Fire TV Stick into a quiet one, over ADB and without ro
 
 - **Debloat**: about 80 Amazon packages turned off (telemetry, ads, shopping, unused services). Fully reversible.
 - **Ambient**: a small home screen with clock, weather, word of the day, "now playing", sleep timer and your apps. No ads.
-- **Optional apps**: SmartTube, Stremio, Moonlight, AirPlay receiver, fetched from their official release pages.
+- **Optional apps**: SmartTube beta in place of YouTube, Stremio, Moonlight, AirPlay receiver, fetched from their official release pages.
 
 Tested on one device: Fire TV Stick 3rd gen (`AFTSSS`), Fire OS 7.7.1.8. Interface and installer in English and Italian.
 
@@ -16,7 +16,7 @@ You need a Windows PC on the same network as the stick. Nothing else has to be i
 
 1. **On the TV**: *Settings > My Fire TV > About*, click the device name 7 times. Then *Developer options > ADB debugging: ON*.
 2. Read the address in *About > Network* and reserve it in your router, or it may change after a reboot.
-3. **On the PC**, open PowerShell in this folder:
+3. **On the PC**, download this repository (*Code > Download ZIP*, then extract it, or `git clone`), open PowerShell in its folder and run:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
@@ -33,7 +33,8 @@ The installer asks for:
 | Weather | on/off, and the city |
 | Word of the day | on/off, English (about 500 words) or Italian (about 1,560) |
 | Dimmer screen during the sleep timer | off, low, medium, high |
-| Apps | SmartTube, Stremio, AirPlay receiver, Moonlight |
+| YouTube | keep it, or replace it with SmartTube beta (the YouTube app gets uninstalled) |
+| Other apps | Stremio, AirPlay receiver, Moonlight |
 | What to keep | Prime Video, Alexa, casting, profiles, Live TV |
 | System updates | hold back or leave on |
 | NextDNS, Spotify | optional, with your own accounts |
@@ -75,6 +76,8 @@ Apps you install (YouTube through SmartTube, Stremio, Spotify...) follow their o
 .\scripts\restore.ps1 -Device <stick-ip> -All -Reboot                # turns every package back on
 ```
 
+If you replaced YouTube with SmartTube, install YouTube again from the Appstore.
+
 A factory reset (hold **Back + Right** for 10 seconds) also brings everything back: the system partition is never touched.
 
 ## Keep in mind
@@ -98,7 +101,9 @@ A factory reset (hold **Back + Right** for 10 seconds) also brings everything ba
 | [docs/debloat.md](docs/debloat.md) | How the debloat works, manual use, findings, sources |
 | [docs/launcher.md](docs/launcher.md) | Ambient's features, Spotify setup, settings over ADB |
 
-## Licences of included material
+## License
+
+[MIT](LICENSE). It covers this project's own code and texts.
 
 The clock fonts in `launcher/assets` are digit-only subsets under the SIL Open Font License
 ([full texts](launcher/assets/clock_fonts_LICENSES-OFL.txt)). Weather data by [Open-Meteo](https://open-meteo.com) (CC BY 4.0).

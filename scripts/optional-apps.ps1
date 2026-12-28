@@ -1,8 +1,9 @@
 # Optional apps offered by install.ps1. Always fetched from the project's own release page, never bundled here.
 # Dot-source after common.ps1.
 $OptionalApps = [ordered]@{
-    smarttube = @{ Label = 'SmartTube'; Packages = @('org.smarttube.stable', 'org.smarttube.beta'); Repo = 'yuliskov/SmartTube'
-                   Asset = '^SmartTube_stable_.*_{abi}\.apk$'; Site = 'https://github.com/yuliskov/SmartTube' }
+    # the beta is what the SmartTube project recommends; it is published as a GitHub pre-release
+    smarttube = @{ Label = 'SmartTube beta'; Packages = @('org.smarttube.beta', 'org.smarttube.stable'); Repo = 'yuliskov/SmartTube'; Beta = $true
+                   Asset = '^SmartTube_beta_.*_{abi}\.apk$'; Site = 'https://github.com/yuliskov/SmartTube' }
     moonlight = @{ Label = 'Moonlight'; Packages = @('com.limelight'); Repo = 'moonlight-stream/moonlight-android'
                    Asset = '^app-nonRoot-release\.apk$'; Site = 'https://moonlight-stream.org' }
     stremio   = @{ Label = 'Stremio'; Packages = @('com.stremio.one'); Repo = ''; Asset = ''; Site = 'https://www.stremio.com/downloads' }
@@ -14,8 +15,15 @@ $OptionalApps = [ordered]@{
 function Resolve-OptionalApp([string]$Key, [string]$Abi) {
     $app = $OptionalApps[$Key]
     if ($app.Repo) {
-        $rel = Invoke-RestMethod "https://api.github.com/repos/$($app.Repo)/releases/latest" -Headers @{ 'User-Agent' = 'firetv-installer' } -ErrorAction Stop
         $re = $app.Asset -replace '\{abi\}', [regex]::Escape($Abi)
+        $api = "https://api.github.com/repos/$($app.Repo)/releases"
+        $ua = @{ 'User-Agent' = 'firetv-installer' }
+        if ($app.Beta) {
+            $all = Invoke-RestMethod "${api}?per_page=20" -Headers $ua -ErrorAction Stop
+            $rel = $all | Where-Object { $_.prerelease -and ($_.assets | Where-Object { $_.name -match $re }) } |
+                Sort-Object { [datetime]$_.published_at } | Select-Object -Last 1
+            if (-not $rel) { throw "$($app.Label): no beta release found for $Abi" }
+        } else { $rel = Invoke-RestMethod "$api/latest" -Headers $ua -ErrorAction Stop }
         $a = $rel.assets | Where-Object { $_.name -match $re } | Select-Object -First 1
         if (-not $a) { throw "$($app.Label): no file for $Abi in release $($rel.tag_name)" }
         return @{ Url = $a.browser_download_url; Sha256 = ("$($a.digest)" -replace '^sha256:', ''); Version = $rel.tag_name; File = $a.name }
@@ -50,4 +58,13 @@ function Install-OptionalApp([string]$Key, [string]$Abi) {
     } catch { Write-Host "  $($app.Label): not installed: $($_.Exception.Message)" -ForegroundColor Red; return $false }
     $here = Get-PackageSet '-3'
     return [bool]($app.Packages | Where-Object { $here.ContainsKey($_) })
+}
+
+# The official YouTube app, removed when the user chooses to replace it with SmartTube. Undo: install it again from the Appstore.
+$YouTube = 'com.amazon.firetv.youtube'
+function Remove-YouTube {
+    if (-not (Get-PackageSet '').ContainsKey($YouTube)) { return $true }
+    Adb-Shell "pm uninstall --user 0 $YouTube" | Out-Null
+    if ((Get-PackageSet '').ContainsKey($YouTube)) { Adb-Shell "pm disable-user --user 0 $YouTube" | Out-Null }
+    return (-not (Get-PackageSet '').ContainsKey($YouTube)) -or (Get-PackageSet '-d').ContainsKey($YouTube)
 }

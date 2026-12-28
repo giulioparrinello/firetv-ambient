@@ -156,7 +156,8 @@ Le app che installi (YouTube, Stremio, Spotify...) seguono le loro regole sulla 
 
     Title (T 'OPTIONAL APPS (from their official release pages)' 'APP FACOLTATIVE (dalle loro pagine ufficiali)')
     $c.apps = @{}
-    $c.apps.smarttube = Ask-YesNo (T 'SmartTube (YouTube client)?' 'SmartTube (client per YouTube)?') $false
+    $c.apps.smarttube = Ask-YesNo (T 'Replace the YouTube app with SmartTube beta? (unofficial YouTube client without ads; the YouTube app gets uninstalled)' `
+                                      'Sostituire l''app YouTube con SmartTube beta? (client non ufficiale senza pubblicità; l''app YouTube viene disinstallata)') $false
     $c.apps.stremio = Ask-YesNo (T 'Stremio (media centre)?' 'Stremio (media center)?') $false
     $c.apps.airplay = Ask-YesNo (T 'AirPlay receiver (mirror an iPhone or Mac)?' 'Ricevitore AirPlay (schermo di iPhone o Mac sulla TV)?') $false
     $c.apps.moonlight = Ask-YesNo (T 'Moonlight (stream games from your PC)?' 'Moonlight (giochi in streaming dal PC)?') $false
@@ -273,6 +274,7 @@ if ($DryRun) {
         try { $r = Resolve-OptionalApp $k $abi; Write-Host "  $($OptionalApps[$k].Label) $($r.Version)$(if ($there) { " ($(T 'already installed, would be skipped' 'già installata, verrebbe saltata'))" })`n    $($r.Url)" }
         catch { Write-Host "  $($OptionalApps[$k].Label): $($_.Exception.Message)" -ForegroundColor Red }
     }
+    if ($c.apps.smarttube -and (Get-PackageSet '').ContainsKey($YouTube)) { Write-Host (T '  The YouTube app would be uninstalled' '  L''app YouTube verrebbe disinstallata') }
     if ($c.debloat) { Title 'Debloat'; & "$PSScriptRoot\scripts\apply-debloat.ps1" -Device $c.device -ProfileFile $planned; Remove-Item $planned }
     Title (T 'DRY RUN: nothing was changed on the stick.' 'PROVA: sulla stick non è cambiato nulla.')
     return
@@ -311,7 +313,7 @@ Adb-Shell "cmd notification allow_listener $Listener" | Out-Null
 
 # large cards at the top: the apps that are really there
 $here = Get-PackageSet '-3'
-$pins = @('org.smarttube.stable', 'org.smarttube.beta', 'com.limelight', 'com.spotify.tv.android', 'com.stremio.one' | Where-Object { $here.ContainsKey($_) })
+$pins = @('org.smarttube.beta', 'org.smarttube.stable', 'com.limelight', 'com.spotify.tv.android', 'com.stremio.one' | Where-Object { $here.ContainsKey($_) })
 $x = "--es lang $($c.language) --es mod_weather $([int][bool]$c.weather) --es mod_words $([int][bool]$c.word) --es sleep_dim $([int]$c.dimLevel)"
 if ($c.word) { $x += " --es words_lang $($c.wordLanguage)" }
 if ($pins) { $x += " --es pinned $($pins -join ',')" }
@@ -324,6 +326,15 @@ Adb-Shell "am start -n $Pkg/.HomeActivity" | Out-Null
 Start-Sleep 3
 $out = Adb-Shell "am broadcast -a dev.ambient.CONFIG -n $Pkg/.ConfigReceiver $x"
 if ($out -notmatch 'data="ok"') { Write-Host "$(T 'Ambient did not take the settings' 'Ambient non ha preso le impostazioni'): $out" -ForegroundColor Red }
+
+# only now: Ambient has just saved YouTube's banner to show it on SmartTube's card
+if ($c.apps.smarttube) {
+    if ($OptionalApps.smarttube.Packages | Where-Object { $here.ContainsKey($_) }) {
+        Start-Sleep 3
+        if (Remove-YouTube) { Write-Host (T 'YouTube replaced with SmartTube.' 'YouTube sostituito con SmartTube.') -ForegroundColor Green }
+        else { Write-Host (T 'The YouTube app could not be removed: uninstall it from the TV.' 'Non riesco a togliere l''app YouTube: disinstallala dalla TV.') -ForegroundColor Yellow }
+    } else { Write-Host (T 'SmartTube is not installed, so the YouTube app stays.' 'SmartTube non è installato, quindi l''app YouTube resta.') -ForegroundColor Yellow }
+}
 
 if ($c.spotifyClientId) {
     Title 'Spotify'
