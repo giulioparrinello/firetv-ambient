@@ -1,0 +1,254 @@
+package;level;area;description;note
+# LEVEL: keep = do not touch | safe = no function lost | balanced = removes little-used functions | max = system services, side effects possible | exp = purpose unknown, try one at a time | skip = pointless to disable (stubs/resources)
+# Verified on a Fire TV Stick 3rd gen (AFTSSS, sheldonp), Fire OS 7.7.1.8. Cross-checked with: FireDebloat (tested on AFTSSS 7.7.1.6), debloattv.com, velmo.one, cleanyourtv, carlosgasa's gist (7.7.1.6/7.7.1.7).
+#
+# ===== TELEMETRY / LOGS / ADS (safe) =====
+com.amazon.device.metrics;safe;telemetry;Device metrics collection;PROTECTED on 7.7.x: disable refused -> appops
+com.amazon.tv.fw.metrics;safe;telemetry;Fire TV metrics;
+com.amazon.wirelessmetrics.service;safe;telemetry;Wi-Fi metrics sent to Amazon;
+com.amazon.device.crashmanager;safe;telemetry;Crash report upload;PROTECTED on 7.7.x: disable refused -> appops
+com.amazon.device.logmanager;safe;telemetry;Log collection;PROTECTED on 7.7.x: disable refused -> appops
+com.amazon.dp.logger;safe;telemetry;Logger;
+com.amazon.logan;safe;telemetry;Log uploader;
+com.amazon.neo.minerva;safe;telemetry;Minerva metrics pipeline;
+com.amazon.neo.minerva.logcat;safe;telemetry;Minerva logcat collector;
+com.amazon.d3;safe;telemetry;Telemetry (FireDebloat);
+com.amazon.perfc;safe;telemetry;Performance collector;
+com.amazon.prism.android.service;safe;telemetry;Telemetry (FireDebloat), ~10 MB RAM;
+com.amazon.ceviche;safe;telemetry;Metrics/ad ID config (FireDebloat);
+com.amazon.kso.blackbird;safe;ads;Kindle Special Offers = sponsored content;
+com.amazon.hybridadidservice;safe;ads;Advertising ID;
+com.amazon.ftvads.deeplinking;safe;ads;Deep links of the home screen ads;PROTECTED on 7.7.x: disable refused -> appops
+com.amazon.tv.acr;safe;ads;Content recognition (ACR), stub;
+com.amazon.sneakpeek;safe;ads;Autoplay video previews on the home screen;
+com.amazon.shoptv.client;safe;shopping;TV shopping;
+com.amazon.shoptv.firetv.client;safe;shopping;TV shopping;
+com.amazon.spiderpork;safe;gaming;Amazon Luna;
+com.amazon.minitv.android.app;safe;content;miniTV (India), stub;
+com.amznfuse.operatorredirection;safe;content;Partner carrier redirect;
+com.amazon.tv.ottssocompanionapp;safe;content;Pay-TV operator SSO;
+com.amazon.storm.lightning.tutorial;keep;input;Tutorial + PIN screen for pairing the Fire TV phone app;dumbtv never-disable: without it the Fire TV phone app cannot pair
+com.amazon.tmm.tutorial;safe;tutorial;Tutorial;
+com.amazon.tv.releasenotes;safe;tutorial;Release notes;
+com.amazon.tv.csapp;safe;support;Customer support app;PROTECTED on 7.7.x: disable refused -> appops
+com.amazon.firetv.troubleshooting;safe;support;Troubleshooting stub;Comes back after an OTA (gist)
+com.amazon.tv.easyupgrade;safe;upsell;Device upgrade promos;
+com.amazon.tv.ffsprovisioneeclient;safe;setup;Frustration-Free Setup;
+com.amazon.whisperjoin.middleware.np;keep;input;Wi-Fi Simple Setup / pairing;dumbtv never-disable
+com.android.printspooler;safe;android;Printing;
+com.android.bluetoothmidiservice;safe;android;MIDI over Bluetooth;
+com.android.carrierconfig;safe;android;Mobile carrier config (no SIM);
+com.android.dreams.basic;safe;android;Basic Android screensaver;
+com.android.traceur;safe;android;System tracing;
+com.android.wallpaperbackup;safe;android;Wallpaper backup;
+com.android.wallpapercropper;safe;android;Wallpaper cropping;
+com.android.wallpaperpicker;safe;android;Wallpaper picker;
+#
+# ===== FUNCTIONS YOU MAY NOT USE (balanced) =====
+com.amazon.tv.livetv;balanced;livetv;Live tab / channel guide;~70 MB RAM. Disable + appops, verified after a reboot. Comes back when Amazon updates it
+com.amazon.bueller.photos;balanced;photos;Amazon Photos;
+com.amazon.bueller.music;balanced;music;Amazon Music;
+com.amazon.tahoe;balanced;kids;Amazon Kids (FreeTime);
+com.amazon.gamehub;balanced;gaming;Games hub;
+com.amazon.cloud9;balanced;browser;Silk Browser;
+com.amazon.tv.website_launcher;balanced;browser;Opens websites from the launcher;
+com.amazon.hedwig;balanced;content;News (stub);
+com.amazon.audiohome;balanced;alexa-extra;Music & more (Alexa);
+com.amazon.media.recommendations;balanced;ads;Pushes recommendations into the home rows;Emptier rows on the Amazon home
+com.amazon.wifilocker;balanced;privacy;Syncs Wi-Fi passwords to Amazon's servers;Seen at 29% CPU during the analysis
+com.amazon.cast.sink;balanced;mirroring;Built-in Miracast mirroring;Keep it if you mirror an Android phone or a PC without another app
+com.amazon.rtcsessioncontroller;balanced;calls;Alexa calls/Drop In;
+com.amazon.tv.matter;balanced;smarthome;Matter controller;
+com.amazon.tv.mattercohost;balanced;smarthome;Matter co-host;
+com.amazon.whad;balanced;multiroom;Whole Home Audio (Echo multi-room);~10 MB RAM
+com.amazon.whasettings;balanced;multiroom;Multi-room settings;
+com.amazon.wha.mediabrowserservice;balanced;multiroom;Multi-room stub;
+com.amazon.spotify.mediabrowserservice;balanced;alexa-extra;Alexa-Spotify integration;The Spotify app works without it
+com.amazon.tv.alexaalerts;balanced;alexa;Alexa alerts;
+com.amazon.tv.alexanotifications;balanced;alexa;Alexa notifications;
+com.amazon.stillwatching.activity;balanced;ux;'Are you still watching?' dialog;
+com.amazon.ftv.screensaver;balanced;screensaver;Amazon screensaver (downloads photos);Also set screensaver_enabled=0
+com.amazon.connectivitydiag;balanced;network;Network diagnostics;
+com.amazon.systemnotices;balanced;ux;System notices;
+com.amazon.client.metrics.api;balanced;telemetry;Metrics API used by other apps;Disabled by FireDebloat on AFTSSS without problems
+com.android.companiondevicemanager;balanced;android;Companion device pairing;
+com.android.settings.intelligence;balanced;android;Settings suggestions;
+com.ivona.orchestrator;balanced;tts;Ivona text-to-speech (VoiceView);Keep it if you use VoiceView/accessibility
+com.ivona.tts.oem;balanced;tts;Ivona voices;
+com.svox.pico;balanced;tts;Pico text-to-speech;
+#
+# ===== AGGRESSIVE (max): Alexa, casting, sync, OTA, remote management =====
+com.amazon.vizzini;max;alexa;Alexa voice interface;Voice search stops working. May show 'We can't detect your remote' (velmo). Comes back at boot on some builds
+com.amazon.vizzini.ftvcds;max;alexa;vizzini stub;
+com.amazon.cardinal;max;alexa;Background Alexa listener (FireDebloat);
+com.amazon.alexa.datastore.app;max;alexa;Alexa datastore;
+com.amazon.alexa.externalmediaplayer.fireos;max;alexa;Alexa control of external players;
+com.amazon.alexadirectivebrokerservice;max;alexa;Alexa command broker;
+com.amazon.alexamediaplayer.runtime.ftv;max;alexa;Alexa media player;
+com.amazon.firetv.androidskillconnectioncapability;max;alexa;Alexa skills for apps;
+com.amazon.device.blepa;keep;input;BLE provisioning/pairing;dumbtv never-disable
+com.amazon.whisperlink.core.android;max;cast;Whisperplay: Fire TV phone app, fling;You lose the phone app remote
+com.amazon.whisperplay.service.install;keep;cast;Remote install over Whisperplay;dumbtv never-disable
+com.amazon.dialservice;max;cast;DIAL: 'cast' from YouTube/Netflix on a phone;You lose casting from a phone
+com.amazon.awvflingreceiver;max;cast;Default fling receiver;
+com.amazon.communication.discovery;max;cast;Amazon device discovery;
+com.amazon.sharingservice.android.client.proxy;max;cast;Sharing service;
+com.amazon.device.software.ota;max;ota;System update downloads;Blocking updates = no security patches. PROTECTED on 7.7.x: disable refused -> appops
+com.amazon.device.software.ota.override;max;ota;OTA override when idle;Shares its UID with ota. PROTECTED on 7.7.x: disable refused -> appops
+com.amazon.tv.forcedotaupdater.v2;max;ota;Forced update;
+com.amazon.device.sync;max;sync;Whispersync;PROTECTED on 7.7.1.8 (verified): disable refused -> appops
+com.amazon.sync.service;max;sync;Sync service;PROTECTED on 7.7.1.8 (verified): disable refused -> appops
+com.amazon.sync.provider.ipc;max;sync;Sync provider;
+com.amazon.ssm;max;sync;System Status Monitor / cloud sync;
+com.amazon.ssmsys;max;sync;System Status Monitor sys;
+com.amazon.device.rdmapplication;max;remote;Remote Device Management;PROTECTED on 7.7.x: disable refused -> appops
+com.amazon.device.settings;max;remote;Settings pushed remotely;
+com.amazon.device_remote_config_sync_service;max;remote;Remote config sync;
+com.amazon.device.messaging;keep;push;Amazon Device Messaging;Stuck at the boot animation on Fire OS 8 (dumbtv #57). Prime and Alexa need it
+com.amazon.tcomm;keep;push;Amazon cloud channel;Suspected in bricks (dumbtv #57, XDA). Alexa needs it
+com.amazon.tcomm.client;keep;push;tcomm client;See tcomm
+com.amazon.tifobserver;max;livetv;TV Input Framework observer;Verified OK
+com.amazon.tv.notificationcenter;max;ux;Notification centre;
+com.amazon.uxnotification;max;ux;UX notifications;
+com.amazon.ftv.profilepicker;max;profiles;Profile picker;Remove only if you have a single profile
+com.amazon.firebat;max;prime-video;Prime Video;~90 MB RAM. Remove ONLY if you don't use Prime Video. Comes back when Amazon updates it
+com.amazon.minerva.client.api;max;telemetry;Minerva API (library);PROTECTED on 7.7.x: disable refused -> appops
+#
+# ===== UNKNOWN PURPOSE: try one at a time, reboot, check (exp) =====
+com.amazon.recess;keep;unknown;FireRecessProxy (FireDebloat: retail/demo);8 Dec 2026: disabled together with recess/cirruscloud/neodelegate/neopactservice/h2clientservice/xpicker/addp -> 'We can't detect your remote' at boot. Re-enabled: gone. Culprit not isolated
+com.amazon.avls.experience;max;prime-video;Amazon Video group (niftiest);
+com.amazon.livedeviceservice;max;prime-video;Prime group (niftiest), disabled OK on AFTSSS (CleanYourTV);
+com.amazon.tv.turnstile;keep;input;Network discovery / phone app pairing;Conflicting sources, risk of losing pairing
+com.amazon.aria;max;alexa;Alexa visual cards (dumbtv);
+com.amazon.katoch;max;tested-aftsss;No source;Disabled without problems on AFTSSS 7.7.x (dumbtv/CleanYourTV)
+com.amazon.naatyam;max;tested-aftsss;No source;Disabled without problems on AFTSSS 7.7.x (dumbtv/CleanYourTV)
+com.amazon.diode;max;telemetry;Diagnostics, periodic uploads, update checks;PROTECTED: disable refused -> appops
+com.amazon.tigris;max;tested-aftsss;No source;Disabled without problems on AFTSSS 7.7.x (dumbtv/CleanYourTV)
+com.amazon.aca;max;alexa;Handles the microphone (dumbtv);
+com.amazon.ale;max;tested-aftsss;No source;Disabled without problems on AFTSSS 7.7.x (dumbtv/CleanYourTV)
+com.amazon.adep;exp;unknown;No source (gist: blocked with NetGuard);
+com.amazon.aiondec;max;alexa;Alexa skill connections;Tested OK on AFTSSS (CleanYourTV)
+com.amazon.ftv.xpicker;keep;unknown;No source;8 Dec 2026: disabled together with recess/cirruscloud/neodelegate/neopactservice/h2clientservice/xpicker/addp -> 'We can't detect your remote' at boot. Re-enabled: gone. Culprit not isolated
+com.amazon.alta.h2clientservice;keep;unknown;No source;8 Dec 2026: disabled together with recess/cirruscloud/neodelegate/neopactservice/h2clientservice/xpicker/addp -> 'We can't detect your remote' at boot. Re-enabled: gone. Culprit not isolated
+com.amazon.csm.htmlruntime;exp;unknown;HTML runtime;
+com.amazon.ods.kindleconnect;max;alexa-extra;'Show on Fire TV' from an Echo;Tested OK on AFTSSS (CleanYourTV)
+com.amazon.securitysyncclient;keep;unknown;No source;PROTECTED on 7.7.1.8. Part of the group that caused the remote warning
+com.amazon.privacypassservice;max;tested-aftsss;No source;Disabled without problems on AFTSSS 7.7.x (dumbtv/CleanYourTV)
+com.amazon.neodelegate;keep;unknown;No source;8 Dec 2026: disabled together with recess/cirruscloud/neodelegate/neopactservice/h2clientservice/xpicker/addp -> 'We can't detect your remote' at boot. Re-enabled: gone. Culprit not isolated
+com.amazon.neopactservice;keep;unknown;No source;8 Dec 2026: disabled together with recess/cirruscloud/neodelegate/neopactservice/h2clientservice/xpicker/addp -> 'We can't detect your remote' at boot. Re-enabled: gone. Culprit not isolated
+com.amazon.fireos.cirruscloud;keep;unknown;Cirrus cloud service;8 Dec 2026: disabled together with recess/cirruscloud/neodelegate/neopactservice/h2clientservice/xpicker/addp -> 'We can't detect your remote' at boot. Re-enabled: gone. Culprit not isolated
+com.amazon.tv.developer.dataservice;max;tested-aftsss;Developer data service;Can be disabled but the process stays alive: the script keeps it out of the background
+com.fireos.arcus.proxy;exp;unknown;ARCUS: probably app blacklist / remote config;No tests without root
+com.fireos.sdk.ftve.addp;keep;unknown;No source;8 Dec 2026: disabled together with recess/cirruscloud/neodelegate/neopactservice/h2clientservice/xpicker/addp -> 'We can't detect your remote' at boot. Re-enabled: gone. Culprit not isolated
+com.fireos.usagestats.proxy;max;telemetry;Usage stats listener;PROTECTED (CleanYourTV) -> appops
+#
+# ===== DO NOT TOUCH (keep) =====
+com.amazon.tv.launcher;keep;core;Amazon home;Protected: Fire OS refuses to disable it
+com.amazon.firehomestarter;keep;core;Home starter;
+com.amazon.imp;keep;core;;Disabling it gave a black home on the 4K Max (debloattv)
+com.amazon.tv.settings.v2;keep;core;Settings;
+com.amazon.tv.settings.core;keep;core;Settings;
+com.amazon.tv.ime;keep;core;Keyboard;
+com.amazon.tv.oobe;keep;core;First-time setup;On some models it manages saved Wi-Fi networks
+com.amazon.tv.ooberesource;keep;core;Setup resources;
+com.amazon.venezia;keep;core;Appstore;Needed for Appstore DRM licences and app updates
+com.amazon.android.marketplace;keep;core;Appstore receiver;
+com.amazon.appaccesskeyprovider;keep;core;App licences;
+com.amazon.identity.auth.device.authorization;keep;core;Amazon account login;
+com.amazon.dcp;keep;core;Device Client Platform;
+com.amazon.dcp.contracts.framework.library;keep;core;Library;
+com.amazon.dcp.contracts.library;keep;core;Library;
+com.amazon.webview.chromium;keep;core;WebView;Many apps use it
+com.amazon.franktvinput;keep;input;Input/remote;FireDebloat 'never disable' list
+com.amazon.tv.devicecontrol;keep;input;TV control (volume/power over IR/CEC);
+com.amazon.tv.devicecontrolsettings;keep;input;TV control settings;
+com.amazon.tv.keypolicymanager;keep;input;Remote key mapping;
+com.amazon.fireinputdevices;keep;input;Input devices;
+com.amazon.autopairservice;keep;input;Remote pairing;
+com.amazon.device.bluetoothpa;keep;input;Bluetooth pairing;
+com.amazon.device.bluetoothkeymaplib;keep;input;Bluetooth keymap;
+com.amazon.accessoryconfigservice;keep;input;Accessories/controllers;
+com.android.bluetooth;keep;input;Bluetooth (the remote is BT);
+com.amazon.net.smartconnect;keep;network;Wi-Fi;
+com.amazon.connectivitycontroller;keep;network;Connectivity;
+com.amazon.cpl;keep;network;Captive portal;
+com.amazon.kindleautomatictimezone;keep;system;Time zone;
+com.amazon.tv.quicksettings.ui;keep;system;Quick settings;
+com.amazon.tv.quicksettings.ui.sheldonp.overlay;keep;system;Overlay;
+com.amazon.tv.resolutioncycler;keep;system;Resolution recovery (Up + Rewind);
+com.amazon.avsyncslider;keep;system;Audio/video sync;
+com.amazon.tv.parentalcontrols;keep;system;PIN/parental controls;
+com.amazon.tv.consents;keep;system;Privacy consents;
+com.amazon.tv.routing;keep;system;Content routing;Purpose unclear, better safe
+com.amazon.tv.intentsupport;keep;system;Unsupported intent handling;
+com.amazon.tv.support;keep;system;Prime Video support;
+com.amazon.uxcontrollerservice;keep;system;UX controller;
+com.amazon.storage.manager;keep;system;Storage manager;
+com.amazon.device.lowstoragemanager;keep;system;Low storage;
+com.amazon.device.details;keep;system;Device info;
+com.amazon.dpcclient;keep;system;Device policy;
+com.amazon.platform.fdrw;keep;system;Factory reset;
+com.amazon.fireos.rescuepartycloud;keep;system;Rescue Party (crash recovery);
+com.amazon.application.compatibility.enforcer;keep;system;App compatibility;
+com.amazon.application.compatibility.enforcer.sdk.library;keep;system;Library;
+com.amazon.device.messaging.sdk.internal.library;keep;library;Library (uses-library);
+com.amazon.device.messaging.sdk.library;keep;library;Library (uses-library);
+com.amazon.device.settings.sdk.internal.library;keep;library;Library;
+com.amazon.device.sync.sdk.internal;keep;library;Library;
+com.amazon.tcomm.jackson;keep;library;Library;
+com.amazon.whisperplay.contracts;keep;library;Library;
+amazon.jackson19;keep;library;Library;
+com.amazon.providers.contentsupport;keep;provider;Content provider;
+com.amazon.providers.tv;keep;provider;TV provider (home rows);
+com.android.providers.tv;keep;provider;TV provider;
+com.android.providers.settings;keep;provider;Settings;
+com.android.providers.media;keep;provider;Media;
+com.android.providers.downloads;keep;provider;Downloads;
+com.android.providers.downloads.ui;keep;provider;Downloads UI;
+com.android.providers.contacts;keep;provider;Contacts;
+com.android.providers.userdictionary;keep;provider;Dictionary;
+amazon.fireos;keep;framework;;
+android;keep;framework;;
+android.amazon.perm;keep;framework;;
+android.ext.services;keep;framework;;
+android.ext.shared;keep;framework;;
+com.amazon.android.devicemodelinfo.resources;keep;framework;;
+com.amazon.tv.sysappsinternal.resources;keep;framework;;
+com.android.systemui;keep;framework;;
+com.android.shell;keep;framework;adb shell;Disabling it = losing adb
+com.android.packageinstaller;keep;framework;;
+com.android.defcontainer;keep;framework;;
+com.android.settings;keep;framework;;
+com.android.externalstorage;keep;framework;;
+com.android.keychain;keep;framework;;
+com.android.certinstaller;keep;framework;;
+com.android.location.fused;keep;framework;;
+com.android.managedprovisioning;keep;framework;;
+com.android.onetimeinitializer;keep;framework;;
+com.android.pacprocessor;keep;framework;PAC proxy;
+com.android.proxyhandler;keep;framework;Proxy;
+com.android.vpndialogs;keep;framework;VPN (Tailscale/WireGuard need it);
+com.android.statementservice;keep;framework;App links;
+com.android.backupconfirm;keep;framework;;
+com.android.sharedstoragebackup;keep;framework;;
+com.android.htmlviewer;keep;framework;Legal pages;
+com.android.cts.ctsshim;keep;framework;;
+com.android.cts.priv.ctsshim;keep;framework;;
+#
+# ===== POINTLESS TO TOUCH (skip): stubs, resources, overlays, already disabled =====
+com.amazon.dummy.alarmclock;skip;stub;Placeholder;Nothing gained
+com.amazon.dummy.calendar;skip;stub;Placeholder;
+com.amazon.dummy.contacts;skip;stub;Placeholder;
+com.amazon.dummy.gallery;skip;stub;Placeholder;
+com.amazon.dummy.music;skip;stub;Placeholder;
+com.amazon.dummy.settings;skip;stub;Placeholder;
+com.amazon.tv.legal.notices;skip;resources;Legal notices;
+com.amazon.tv.legalresources;skip;resources;Legal notices;
+com.amazon.tv.legal.notices.overlay.localisation.common;skip;resources;Language overlay;
+com.amazon.tv.settings.v2.overlay.localisation.common;skip;resources;Language overlay;
+com.amazon.tv.parentalcontrols.overlay.localisation.common;skip;resources;Language overlay;
+com.android.systemui.theme.dark;skip;resources;Overlay;
+com.android.internal.display.cutout.emulation.corner;skip;resources;Overlay;
+com.android.internal.display.cutout.emulation.double;skip;resources;Overlay;
+com.android.internal.display.cutout.emulation.tall;skip;resources;Overlay;
+com.android.nfc;skip;android;NFC;Disabled from the factory

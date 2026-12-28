@@ -1,0 +1,24 @@
+# Build output, downloaded tools and caches
+launcher/build/
+tools/
+__pycache__/
+*.apk
+*.dex
+
+# Signing keys: never commit, keep a backup somewhere safe
+*.keystore
+*.jks
+
+# Personal data: device snapshots, logs, answers, profiles, apps pulled from a stick
+backups/
+logs/
+apps/
+answers*.json
+!answers.example.json
+profiles/*
+!profiles/default.psd1
+
+# Secrets
+.env
+.env.*
+*.refresh_token

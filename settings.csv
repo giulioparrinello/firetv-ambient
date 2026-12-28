@@ -1,0 +1,13 @@
+namespace;key;value;level;description
+# level: safe / balanced / server. backup-state.ps1 saves the original values in settings-*.txt
+global;window_animation_scale;0.5;safe;Faster animations (default 1.0)
+global;transition_animation_scale;0.5;safe;Faster transitions
+global;animator_duration_scale;0.5;safe;Faster animators
+secure;limit_ad_tracking;1;safe;Limit ad tracking
+secure;USAGE_METRICS_UPLOAD_ENABLED;0;safe;No upload of usage metrics
+secure;screensaver_enabled;0;balanced;No Amazon screensaver (less RAM and network when idle)
+global;wifi_sleep_policy;2;server;Wi-Fi never sleeps (for always-on services)
+secure;sleep_timeout;10800000;balanced;Automatic standby after 3 hours (default 1200000 = 20 min)
+system;screen_off_timeout;10800000;balanced;Screen off after 3 hours without use
+global;hdmi_control_enabled;1;balanced;HDMI-CEC on (the stick can turn the TV on and off)
+global;hdmi_control_auto_device_off_enabled;1;balanced;Turns the TV off when the stick goes to standby (if the TV supports CEC)
