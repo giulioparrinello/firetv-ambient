@@ -1,0 +1,16 @@
+{
+  "language": "en",
+  "device": "192.168.1.50",
+  "weather": true,
+  "city": "Rome, IT",
+  "word": true,
+  "wordLanguage": "en",
+  "dimLevel": 2,
+  "apps": { "smarttube": false, "stremio": false, "airplay": false, "moonlight": false },
+  "debloat": true,
+  "keep": { "alexa": true, "cast": true, "profiles": true, "primeVideo": true, "liveTv": false },
+  "blockUpdates": true,
+  "nextDnsId": "",
+  "spotifyClientId": "",
+  "reboot": true
+}
