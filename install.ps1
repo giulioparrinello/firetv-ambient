@@ -181,8 +181,8 @@ Le app che installi (YouTube, Stremio, Spotify...) seguono le loro regole sulla 
     }
 
     Title 'SPOTIFY'
-    $c.spotifyClientId = Ask (T 'Client ID of your own Spotify app, for the player on the home (see docs/launcher.md; empty = skip)' `
-                                'Client ID della tua app Spotify, per il player nella home (vedi docs/launcher.md; vuoto = salta)')
+    $c.spotifyClientId = Ask (T 'Client ID of your own Spotify app, for the player on the home (needs Premium, see docs/launcher.md; empty = skip)' `
+                                'Client ID della tua app Spotify, per il player nella home (serve Premium, vedi docs/launcher.md; vuoto = salta)')
     $c.reboot = $true
 }
 

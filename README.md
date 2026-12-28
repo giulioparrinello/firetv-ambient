@@ -37,7 +37,7 @@ The installer asks for:
 | Other apps | Stremio, AirPlay receiver, Moonlight |
 | What to keep | Prime Video, Alexa, casting, profiles, Live TV |
 | System updates | hold back or leave on |
-| NextDNS, Spotify | optional, with your own accounts |
+| NextDNS, Spotify | optional, with your own accounts (Spotify needs Premium) |
 
 It shows a summary before changing anything, takes a snapshot, applies everything, reboots and checks the result.
 If the build tools are missing it offers to download them (about 330 MB) into `tools\`, inside this folder.

@@ -39,7 +39,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup-tools.ps1 -Acc
 | `keep.*` | Prime Video, Alexa, casting, profiles, Live TV: which ones do they use? |
 | `blockUpdates` | Hold back system updates? Say both sides: updates undo the debloat, no updates means no security patches |
 | `nextDnsId` | Optional NextDNS profile ID. `""` for none |
-| `spotifyClientId` | Optional, from their own Spotify app ([setup](docs/launcher.md#connect-spotify)). `""` for none |
+| `spotifyClientId` | Optional, needs Spotify Premium. From their own Spotify app, a separate one if they have other projects ([setup](docs/launcher.md#connect-spotify)). `""` for none |
 | `reboot` | `true`, unless they object |
 
 Tell them about privacy too: we collect no data, and most of Amazon's telemetry is turned off, not all of it ([details](README.md#privacy)).

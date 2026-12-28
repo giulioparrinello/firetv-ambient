@@ -18,8 +18,10 @@ A home screen for Fire TV in plain Java: about 200 KB, no libraries. Tested on F
 
 ## Connect Spotify
 
-The player controls whatever plays on your account, on any device. Skip and pause need Premium. Without it, the banner still
-shows what plays on the stick.
+Optional. Once connected, the player shows and controls whatever plays on your account, on any device. Ambient talks to Spotify
+directly, with nothing in between. If you skip this, the banner still shows what plays on the stick.
+
+You need **Spotify Premium**: Spotify requires it both to create an app and to skip or pause.
 
 1. Create an app at [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) with Redirect URI `http://127.0.0.1:8888/callback`.
 2. Give its Client ID to `install.ps1`, or run (needs Python 3):
@@ -29,7 +31,14 @@ python launcher\spotify-login.py --adb <path-to-adb.exe> --device <stick-ip>:555
 ```
 
 The client secret is not needed. The token goes straight to the stick and is never printed or saved on the PC.
-Use an app of your own: a client ID shared with another project also shares its limits and its fate.
+
+**If you already have Spotify apps**, still create a separate one for Ambient. Changing or deleting one project then doesn't break the
+other. The same Client ID works on all your sticks: run the login once for each.
+
+**Request limits are shared.** Spotify counts requests [per developer account](https://developer.spotify.com/blog/2026-07-23-web-api-quota-updates),
+across all your apps in the Personal tier (also called Development Mode), and doesn't publish the numbers. Ambient asks what is playing
+every 3 seconds while its home screen is visible, so it uses part of the allowance of your other apps, and each stick adds to it.
+If you hit the limit, raise the `3000` (milliseconds) of `mediaPoll` in `HomeActivity.java` and build again.
 
 ## Build
 
