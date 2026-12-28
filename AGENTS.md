@@ -41,7 +41,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup-tools.ps1 -Acc
 | `spotifyClientId` | Optional, from their own Spotify app ([setup](docs/launcher.md#connect-spotify)). `""` for none |
 | `reboot` | `true`, unless they object |
 
-Tell them about privacy too: this project has no telemetry, Amazon's is reduced but not erased ([details](README.md#privacy)).
+Tell them about privacy too: we collect no data, and most of Amazon's telemetry is turned off, not all of it ([details](README.md#privacy)).
 
 **4. Dry run.** It reads the stick and changes nothing:
 

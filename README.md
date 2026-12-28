@@ -47,7 +47,15 @@ Try it first without touching the stick: `.\install.ps1 -DryRun` (needs `adb`: `
 
 ## Privacy
 
-**There is no telemetry in this project.** No servers, no analytics, no crash reports, no account.
+**We collect no data. None.** This project has no servers, no analytics, no crash reports and no account. Nothing about
+you, your apps or what you watch is ever sent to us.
+
+**Most of Amazon's telemetry is turned off.** Of the 23 telemetry and advertising packages on the reference stick, 16 are disabled,
+among them the metrics pipeline, the log uploader, the advertising ID and Wi-Fi metrics. Fire OS protects the other 7, so
+they cannot be disabled without root: they are kept out of the background, but the system can still start them. To cut those off
+too, filter their domains with a DNS service such as NextDNS ([how](docs/debloat.md#blocking-what-is-left-dns)).
+
+These are all the connections this project makes:
 
 | Who | Connects to | When |
 |---|---|---|
@@ -57,11 +65,7 @@ Try it first without touching the stick: `.\install.ps1 -DryRun` (needs `adb`: `
 | Installer, on the PC | GitHub, stremio.com and `dl.strem.io` | You chose optional apps |
 | Tool setup, on the PC | `dl.google.com`, `api.adoptium.net`, GitHub | The tools are missing |
 
-What this project cannot promise:
-
-- **Amazon's telemetry is reduced, not erased.** 13 packages are protected by Fire OS and can only be kept out of the
-  background. To really cut them off, filter their domains with a DNS service such as NextDNS ([how](docs/debloat.md#blocking-what-is-left-dns)).
-- **Apps you install** (YouTube through SmartTube, Stremio, Spotify...) follow their own rules.
+Apps you install (YouTube through SmartTube, Stremio, Spotify...) follow their own privacy rules.
 
 ## Undo
 

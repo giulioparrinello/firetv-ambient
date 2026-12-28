@@ -103,22 +103,24 @@ if ($Answers) {
 
     Title 'PRIVACY'
     Write-Host (T @'
-No telemetry: this project has no servers and sends nobody anything about you, your apps or what you watch.
+We collect no data: this project has no servers and sends nobody anything about you, your apps or what you watch.
 Ambient, on the stick, connects only to:
   - api.open-meteo.com            weather, if you turn it on (sends the city's coordinates)
   - api/accounts.spotify.com and Spotify's image servers (cover art), only if you connect Spotify
 This installer, on the PC, connects to geocoding-api.open-meteo.com (city search), to the release pages of
 the apps you choose, and to Google and Adoptium if the build tools are missing.
-Amazon's own telemetry is reduced, not erased: 13 protected packages cannot be turned off without root.
+The debloat turns off most of Amazon's telemetry and ads: 16 of 23 packages on the reference stick. The other 7 are
+protected by Fire OS: they are kept out of the background, but not fully blocked.
 Apps you install (YouTube, Stremio, Spotify...) follow their own privacy rules.
 '@ @'
-Nessuna telemetria: il progetto non ha server e non manda a nessuno dati su di te, sulle tue app o su cosa guardi.
+Non raccogliamo alcun dato: il progetto non ha server e non manda a nessuno informazioni su di te, sulle tue app o su cosa guardi.
 Ambient, sulla stick, si collega solo a:
   - api.open-meteo.com            meteo, se lo attivi (manda le coordinate della città)
   - api/accounts.spotify.com e i server immagini di Spotify (copertine), solo se colleghi Spotify
 Questo installer, sul PC, si collega a geocoding-api.open-meteo.com (ricerca della città), alle pagine di
 rilascio delle app che scegli, e a Google e Adoptium se mancano gli strumenti di compilazione.
-La telemetria di Amazon viene ridotta, non azzerata: 13 pacchetti protetti non si spengono senza root.
+Il debloat spegne la maggior parte della telemetria e della pubblicità di Amazon: 16 pacchetti su 23 sulla stick di
+riferimento. Gli altri 7 sono protetti da Fire OS: vengono tenuti fuori dal background, ma non bloccati del tutto.
 Le app che installi (YouTube, Stremio, Spotify...) seguono le loro regole sulla privacy.
 '@)
 
