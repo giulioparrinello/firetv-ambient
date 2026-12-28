@@ -85,6 +85,7 @@ final class L {
         IT.put("On your PC: python spotify-login.py", "Dal PC: python spotify-login.py");
         IT.put("One moment...", "Un attimo...");
         IT.put("Spotify refused the command (needs Premium and an active device)", "Spotify non ha accettato il comando (serve Premium e un dispositivo attivo)");
+        IT.put("Spotify request limit reached: back at ", "Limite di richieste Spotify raggiunto: riprovo alle ");
         IT.put("Can't reach Spotify", "Spotify non raggiungibile");
         IT.put("Press play to resume on the TV", "Premi play per riprendere sulla TV");
         IT.put("now playing", "in ascolto");

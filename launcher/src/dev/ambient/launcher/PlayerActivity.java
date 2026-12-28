@@ -191,7 +191,7 @@ public class PlayerActivity extends Activity {
             SpotifyApi.State s = api.state();
             h.post(() -> {
                 if (!alive) return;
-                if (s.ok || st == null) st = s;
+                if (s.ok || st == null || s.limitedMs > 60_000) st = s;
                 render();
             });
         });
@@ -218,13 +218,24 @@ public class PlayerActivity extends Activity {
                     ok = active && wasPlaying ? api.pause() : api.play();
             }
             final boolean done = ok;
+            final long limited = api.limitedMs;
             h.post(() -> {
                 busy = false;
                 if (!alive) return;
-                if (!done && what == TOGGLE && (st == null || !st.active)) {
+                if (!done && limited == 0 && what == TOGGLE && (st == null || !st.active)) {
                     // no Spotify device on: open the app on the TV
                     Apps.launch(this, Media.SPOTIFY);
                     finish();
+                    return;
+                }
+                if (!done && limited > 0) {
+                    if (what == TOGGLE && st != null && st.active) { // undo the change made above
+                        st.progress = st.position();
+                        st.at = android.os.SystemClock.elapsedRealtime();
+                        st.playing = !st.playing;
+                    }
+                    render();
+                    artist.setText(SpotifyApi.limitText(limited));
                     return;
                 }
                 if (!done) artist.setText(L.t("Spotify refused the command (needs Premium and an active device)"));

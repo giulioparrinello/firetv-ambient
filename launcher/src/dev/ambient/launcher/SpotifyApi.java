@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.SystemClock;
+import android.util.Log;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -15,6 +16,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -37,7 +40,9 @@ final class SpotifyApi {
     private final Context c;
     private String access;
     private long accessUntil;
-    private long backoffUntil;
+    private final Backoff backoff = new Backoff();
+    /** Wait imposed by Spotify on the last call, 0 if it was not limited. Read it on the IO thread. */
+    long limitedMs;
     private String artUrl;
     private Bitmap artBmp;
 
@@ -60,6 +65,7 @@ final class SpotifyApi {
         boolean playing;
         String title, artist, album, device, deviceType, error;
         long progress, duration, at;
+        long limitedMs;      // Spotify's request limit was hit: how long until the next attempt
         Bitmap art;
 
         long position() {
@@ -75,6 +81,7 @@ final class SpotifyApi {
         try {
             Resp r = call("GET", "/me/player?additional_types=episode", null);
             s.ok = r.code == 200 || r.code == 204;
+            if (r.code == 429) { s.limitedMs = limitedMs; s.error = limitText(limitedMs); return s; }
             if (r.code == 204 || r.body == null || r.body.isEmpty()) return s;
             if (r.code != 200) { s.error = "HTTP " + r.code; return s; }
             JSONObject j = new JSONObject(r.body);
@@ -162,6 +169,7 @@ final class SpotifyApi {
     boolean play() {
         Resp r = call0("PUT", "/me/player/play", null);
         if (ok(r)) return true;
+        if (limitedMs > 0) return false;
         String id = tvDevice();
         if (id == null) return false;
         return ok(call0("PUT", "/me/player", "{\"device_ids\":[\"" + id + "\"],\"play\":true}"));
@@ -198,22 +206,42 @@ final class SpotifyApi {
 
     private static final class Resp {
         int code;
-        String body;
+        String body, retryAfter;
     }
 
     private Resp call(String method, String path, String json) throws Exception {
-        if (SystemClock.elapsedRealtime() < backoffUntil) {
-            Resp r = new Resp();
-            r.code = 429;
-            return r;
-        }
-        Resp r = request(method, path, json, token());
+        int q = path.indexOf('?');
+        String endpoint = method + " " + (q < 0 ? path : path.substring(0, q));
+        limitedMs = backoff.remaining(endpoint, SystemClock.elapsedRealtime());
+        if (limitedMs > 0) return limited();
+        String tok = token();
+        if (tok == null) return limited();
+        Resp r = request(method, path, json, tok);
         if (r.code == 401) { // token expired or revoked: one new attempt only
             access = null;
-            r = request(method, path, json, token());
+            tok = token();
+            if (tok == null) return limited();
+            r = request(method, path, json, tok);
         }
-        if (r.code == 429) backoffUntil = SystemClock.elapsedRealtime() + 15_000;
+        if (r.code == 429) hit(endpoint, r.retryAfter, r.body);
         return r;
+    }
+
+    private static Resp limited() {
+        Resp r = new Resp();
+        r.code = 429;
+        return r;
+    }
+
+    private void hit(String endpoint, String retryAfter, String body) {
+        limitedMs = backoff.hit(endpoint, retryAfter, body, SystemClock.elapsedRealtime());
+        Log.w(GuardService.TAG, "Spotify limit on " + endpoint + ": waiting " + limitedMs / 1000 + " s");
+    }
+
+    /** "Spotify request limit reached: back at 18:40" */
+    static String limitText(long ms) {
+        return L.t("Spotify request limit reached: back at ")
+                + new SimpleDateFormat("HH:mm", L.locale()).format(new Date(System.currentTimeMillis() + ms));
     }
 
     private Resp request(String method, String path, String json, String tok) throws Exception {
@@ -231,15 +259,18 @@ final class SpotifyApi {
         }
         Resp r = new Resp();
         r.code = h.getResponseCode();
+        r.retryAfter = h.getHeaderField("Retry-After");
         r.body = read(r.code >= 400 ? h.getErrorStream() : h.getInputStream());
         h.disconnect();
         return r;
     }
 
-    /** A valid access token, renewed with the refresh token when about to expire. */
+    /** A valid access token, renewed with the refresh token when about to expire. Null while Spotify limits the renewal. */
     private synchronized String token() throws Exception {
         long now = SystemClock.elapsedRealtime();
         if (access != null && now < accessUntil) return access;
+        limitedMs = backoff.remaining("token", now);
+        if (limitedMs > 0) return null;
         SharedPreferences p = Prefs.get(c);
         String client = p.getString("sp_client", null), refresh = p.getString("sp_refresh", null);
         if (client == null || refresh == null) throw new IllegalStateException(L.t("Spotify not connected"));
@@ -257,7 +288,9 @@ final class SpotifyApi {
         try (OutputStream o = h.getOutputStream()) { o.write(b); }
         int code = h.getResponseCode();
         String body = read(code >= 400 ? h.getErrorStream() : h.getInputStream());
+        String retryAfter = h.getHeaderField("Retry-After");
         h.disconnect();
+        if (code == 429) { hit("token", retryAfter, body); return null; }
         if (code != 200) {
             if (code == 400 && body != null && body.contains("invalid_grant")) {
                 p.edit().remove("sp_refresh").apply(); // revoked: a new login from the PC is needed

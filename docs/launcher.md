@@ -38,7 +38,8 @@ other. The same Client ID works on all your sticks: run the login once for each.
 **Request limits are shared.** Spotify counts requests [per developer account](https://developer.spotify.com/blog/2026-07-23-web-api-quota-updates),
 across all your apps in the Personal tier (also called Development Mode), and doesn't publish the numbers. Ambient asks what is playing
 every 3 seconds while its home screen is visible, so it uses part of the allowance of your other apps, and each stick adds to it.
-If you hit the limit, raise the `3000` (milliseconds) of `mediaPoll` in `HomeActivity.java` and build again.
+When Spotify answers that the limit is reached, Ambient waits as long as Spotify says and shows when it will try again.
+If it happens often, raise the `3000` (milliseconds) of `mediaPoll` in `HomeActivity.java` and build again.
 
 ## Build
 

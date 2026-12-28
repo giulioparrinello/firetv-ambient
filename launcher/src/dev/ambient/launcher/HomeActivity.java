@@ -88,6 +88,11 @@ public class HomeActivity extends Activity {
     }
 
     private void showSpotify(SpotifyApi.State st) {
+        if (st.limitedMs > 60_000) { // a long wait: what plays on the stick is better than a stale song
+            media.update(nowPlaying);
+            coverColors(null);
+            return;
+        }
         if (!st.ok) return; // no network or an error: keep the last state
         if (!st.active || st.title == null) {
             nowPlaying.showIdle(NowPlayingView.greeting(), L.t("Nothing playing"));
