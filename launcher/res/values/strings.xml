@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ambient</string>
+    <string name="guard_label">Ambient: Home key and remote</string>
+    <string name="guard_desc">Brings the Home key back to the Ambient launcher and applies the remote shortcuts.</string>
+</resources>

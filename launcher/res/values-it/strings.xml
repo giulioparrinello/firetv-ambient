@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_label">Ambient: tasto Home e telecomando</string>
+    <string name="guard_desc">Riporta il tasto Home sul launcher Ambient e applica le scorciatoie del telecomando.</string>
+</resources>
